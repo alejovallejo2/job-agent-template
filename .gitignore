@@ -1,0 +1,14 @@
+# Datos personales: nunca se suben
+perfil.md
+config.json
+cv/*
+datos/
+!cv/README.md
+*.pdf
+*.docx
+
+# Sistema
+.DS_Store
+__pycache__/
+*.pyc
+.claude/settings.local.json

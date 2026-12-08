@@ -1,0 +1,15 @@
+{
+  "_comentario": "Copia este archivo como config.json y cambia los valores entre < >. config.json no se sube a GitHub.",
+  "mail": {
+    "_ayuda": "Cuentas de la app Mail que el agente no debe leer nunca (nombre de la cuenta tal como sale en Mail). Puede quedar vacía.",
+    "excluir_cuentas": []
+  },
+  "bolsas": {
+    "_ayuda": "consultas: palabras que se buscan en cada bolsa. titulos_que_encajan: textos (o expresiones regulares) que debe contener el título. titulos_excluidos: palabras que descartan el título, como niveles o áreas que no quieres.",
+    "fuentes": [],
+    "_ayuda_fuentes": "Bolsas que se consultan: getonbrd (Latinoamérica), wwr, himalayas, arbeitnow (Alemania y Europa), remotive, workingnomads. Vacío = todas.",
+    "consultas": ["<puesto 1>", "<puesto 2>"],
+    "titulos_que_encajan": ["<puesto 1>", "<puesto 2>"],
+    "titulos_excluidos": ["<palabra a excluir>"]
+  }
+}
