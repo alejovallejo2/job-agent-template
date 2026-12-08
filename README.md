@@ -34,13 +34,46 @@ Agente de búsqueda de empleo para **Claude Code**: busca ofertas en LinkedIn, I
 4. **El tracker**, elige uno:
    - **Local con dashboard:** `python3 scripts/tracker_local.py init` y luego `python3 scripts/tracker_local.py dashboard --abrir`. Los datos quedan en `datos/` (no se suben) y la página se actualiza sola.
    - **Google Sheets:** sigue `plantillas/tracker/README.md` y pon el ID del Sheet en `perfil.md`.
-5. **Conectores y Chrome:** si usas Sheets, activa ese conector (y Gmail si quieres) en claude.ai; instala Claude in Chrome y comprueba que Claude Code ve el navegador.
+5. **Conexiones:** sigue la sección "Conexiones" de abajo (Claude in Chrome y, si los usas, los conectores de Google).
 6. **Correo (opcional, Mac):** la primera vez que corras `python3 scripts/revisar_no_deseado.py`, macOS pedirá permiso para que la Terminal controle Mail.
 7. **Arranca:**
    ```bash
    claude
    ```
    y dile, por ejemplo, "busca" o "procesa la cola".
+
+## Conexiones
+El repositorio no trae ninguna conexión: cada una se activa en tu propia cuenta de Claude, así que nadie más ve tu navegador, tu correo ni tu Sheet.
+
+### 1. Claude Code
+1. Instálalo (Terminal):
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   Abre una Terminal nueva y comprueba con `claude --version`.
+2. Escribe `claude` e inicia sesión con tu cuenta de Claude (plan Pro, Max, Team o Enterprise). Tiene que ser inicio de sesión con cuenta, no una clave de API: con clave de API no funcionan Chrome ni los conectores.
+
+### 2. Claude in Chrome (obligatorio)
+Es lo que usa el agente para abrir ofertas y rellenar formularios.
+1. Instala la extensión "Claude in Chrome" desde la Chrome Web Store e inicia sesión en ella con la misma cuenta de Claude.
+2. En la carpeta del repositorio, arranca con `claude --chrome`, o escribe `/chrome` dentro de una sesión.
+3. Para no repetirlo cada vez, en `/chrome` elige que quede activado por defecto.
+4. Comprueba: `/chrome` debe mostrar "Status: Enabled" y "Extension: Installed". Si no, usa "Reconnect extension" en ese mismo panel.
+5. Inicia sesión en LinkedIn, Indeed y los portales que uses en ese Chrome. Las contraseñas las escribes tú, nunca el agente.
+
+En la extensión de VS Code funciona igual: escribe `/chrome` en el panel de Claude.
+
+### 3. Conectores de Google (opcionales)
+Solo si eliges el tracker en Google Sheets, o si quieres que el agente lea tu Gmail o tu Drive. Con el tracker local no hacen falta.
+1. Entra en https://claude.ai/customize/connectors con la misma cuenta.
+2. Pulsa "Connect" en Google Sheets (y en Gmail o Google Drive si los quieres) y autoriza con tu cuenta de Google.
+3. Vuelve a Claude Code: los conectores aparecen solos. Compruébalo con `/mcp`.
+4. Si uno sale sin autorizar, termina la autorización en claude.ai; si la sesión caducó, escribe `/login` y reconecta desde `/mcp`.
+
+### 4. Prueba final
+Dentro de `claude`, pide: "abre una pestaña en Chrome y dime qué título tiene" y, si usas Sheets, "lee la pestaña Config de mi tracker". Si las dos funcionan, ya puedes decir "busca".
+
+Documentación oficial: https://code.claude.com/docs/en/chrome y https://code.claude.com/docs/en/mcp
 
 ## Cómo se usa
 - `busca`: busca ofertas nuevas y las añade a la Cola.
